@@ -8,6 +8,8 @@
 [![AI](https://img.shields.io/badge/AI-Agentic%20AI-purple.svg)](https://github.com/)
 [![EPCIS](https://img.shields.io/badge/Standard-GS1%20EPCIS-orange.svg)](https://www.gs1.org/standards/epcis)
 
+---
+
 ## 📌 Project Overview
 
 Pharmaceutical Supply Chain Agentic AI is an intelligent pharmaceutical supply chain management platform designed to improve product traceability, security, reliability, and operational visibility.
@@ -26,7 +28,9 @@ It aims to help identify counterfeit products, monitor cold-chain conditions, va
 - Automate operational workflows using AI agents.
 - Provide intelligent evidence retrieval through RAG.
 
-## 🏗️ System Architecture
+---
+
+# 🏗️ System Architecture
 
 The platform consists of three major layers:
 
@@ -55,6 +59,168 @@ The platform consists of three major layers:
 - Regulatory evidence retrieval.
 - Risk and traceability analysis.
 
+## 🧩 System Architecture Diagram
+
+```mermaid
+flowchart TB
+
+    USER(["👤 User"])
+
+    subgraph PRESENTATION["Presentation Layer"]
+        UI["Streamlit Frontend"]
+        DASH["Pharmaceutical Intelligence Dashboard"]
+        UI --> DASH
+    end
+
+    subgraph BACKEND["Backend Layer - FastAPI"]
+        API["REST API Endpoints"]
+        AUTH["Authentication & Authorization"]
+        SEC["Security Monitoring"]
+        API --> AUTH
+        API --> SEC
+    end
+
+    subgraph INTELLIGENCE["Agentic AI Intelligence Layer"]
+        ORCH["Agent Orchestrator"]
+        REG["Agent Registry"]
+
+        ID["Identity Agent"]
+        TRACE["Traceability Agent"]
+        COLD["Cold Chain Agent"]
+        COUNTER["Counterfeit Agent"]
+        REGULATORY["Regulatory Agent"]
+        INVEST["Investigation Agent"]
+
+        ORCH --> REG
+        REG --> ID
+        REG --> TRACE
+        REG --> COLD
+        REG --> COUNTER
+        REG --> REGULATORY
+        REG --> INVEST
+    end
+
+    subgraph RAG["Retrieval-Augmented Generation"]
+        DOC["Document Loader"]
+        CHUNK["Text Cleaning & Chunking"]
+        EMB["Embedding Service"]
+        RET["Dense & BM25 Retrieval"]
+        HYBRID["Hybrid Retrieval & Reranking"]
+        GEN["Grounded Generation & Citations"]
+
+        DOC --> CHUNK --> EMB --> RET
+        RET --> HYBRID --> GEN
+    end
+
+    subgraph EPCIS["EPCIS Reliability Layer"]
+        INGEST["EPCIS Event Processing"]
+        VALID["Event Validation & Normalization"]
+        IDEM["Idempotency Protection"]
+        RETRY["Retry Processing"]
+        DLQ["Dead Letter Queue"]
+        REPLAY["Recovery & Replay"]
+
+        INGEST --> VALID --> IDEM
+        IDEM --> RETRY
+        RETRY --> DLQ
+        DLQ --> REPLAY
+    end
+
+    subgraph DATA["Data Layer"]
+        DB[("SQL Database")]
+        VECTOR[("Qdrant Vector Store")]
+    end
+
+    MCP["MCP Server"]
+
+    USER --> UI
+    UI --> API
+    API --> ORCH
+    API --> INGEST
+    ORCH --> RAG
+    RAG --> VECTOR
+    GEN --> ORCH
+
+    AUTH --> DB
+    SEC --> DB
+    INGEST --> DB
+    REPLAY --> DB
+
+    MCP --> API
+
+    style PRESENTATION fill:#e8f3ff,stroke:#2878c8
+    style BACKEND fill:#e8f8f0,stroke:#24965c
+    style INTELLIGENCE fill:#f3eaff,stroke:#8654c5
+    style RAG fill:#fff5df,stroke:#d69b28
+    style EPCIS fill:#ffecec,stroke:#d65c5c
+    style DATA fill:#e8f7f7,stroke:#299b9b
+```
+
+## 🔄 End-to-End Workflow Diagram
+
+The following diagram illustrates the major request-processing and EPCIS reliability workflows.
+
+```mermaid
+flowchart TD
+
+    START(["Start"])
+
+    START --> USER["User Opens Streamlit Dashboard"]
+    USER --> REQUEST["Submit Pharmaceutical Supply Chain Request"]
+
+    REQUEST --> API["FastAPI Backend"]
+    API --> AUTH["Authentication & Authorization"]
+
+    AUTH --> VALID{"Request Valid?"}
+
+    VALID -->|No| REJECT["Reject Request"]
+    REJECT --> END1(["End"])
+
+    VALID -->|Yes| ROUTE["Workflow Routing"]
+
+    ROUTE --> AGENT["Agent Registry & Orchestration"]
+
+    AGENT --> SELECT["Select Appropriate AI Agent"]
+
+    SELECT --> PROCESS["Agent Processing"]
+
+    PROCESS --> RAG["RAG Evidence Retrieval"]
+    RAG --> RETRIEVE["Hybrid Retrieval & Reranking"]
+    RETRIEVE --> GENERATE["Grounded Result Generation"]
+
+    ROUTE --> EPCIS["EPCIS Event Processing"]
+
+    EPCIS --> NORMALIZE["Normalize & Validate Event"]
+    NORMALIZE --> IDEM["Idempotency Check"]
+
+    IDEM --> PROCESS_EVENT["Process Event"]
+
+    PROCESS_EVENT --> SUCCESS{"Processing Successful?"}
+
+    SUCCESS -->|Yes| AUDIT["Audit & Integrity Tracking"]
+
+    SUCCESS -->|No| RETRY["Retry Mechanism"]
+
+    RETRY --> RETRY_STATUS{"Retry Successful?"}
+
+    RETRY_STATUS -->|Yes| AUDIT
+
+    RETRY_STATUS -->|No| DLQ["Dead Letter Queue"]
+
+    DLQ --> RECOVERY["Failed Event Recovery & Replay"]
+
+    RECOVERY --> AUDIT
+
+    GENERATE --> RESPONSE["Prepare Response"]
+    AUDIT --> RESPONSE
+
+    RESPONSE --> DISPLAY["Display Results in Streamlit"]
+
+    DISPLAY --> END(["End"])
+```
+
+---
+
 ## 🤖 AI Agent Modules
 
 | Agent | Responsibility |
@@ -67,6 +233,8 @@ The platform consists of three major layers:
 | Investigation Agent | Supply chain investigation |
 
 The agent registry and orchestration layer coordinate agent execution and processing workflows.
+
+---
 
 ## 🔄 EPCIS Reliability Architecture
 
@@ -84,6 +252,7 @@ The reliability workflow includes:
 8. Audit and integrity tracking.
 
 **Reliability features:**
+
 - Idempotent event processing.
 - Controlled retry scheduling.
 - Dead Letter Queue.
@@ -100,6 +269,7 @@ The RAG pipeline supports evidence-based information retrieval.
 Document Loading → Text Cleaning → Chunking → Embedding Generation → Vector Retrieval → Hybrid Retrieval → Reranking → Grounded Generation
 
 Key modules include:
+
 - Document Loader
 - Chunking
 - Embedding Service
@@ -120,6 +290,8 @@ Key modules include:
 - Audit logging.
 - Security monitoring.
 
+---
+
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
@@ -138,6 +310,8 @@ Key modules include:
 | MCP | Model Context Protocol |
 | Testing | Pytest |
 | Containerization | Docker |
+
+---
 
 ## 📁 Project Structure
 
@@ -175,6 +349,8 @@ Pharmaceutical-Supply-Chain-Agentic-AI/
 └── .gitignore
 ```
 
+---
+
 ## ⚙️ Installation & Setup
 
 ### Prerequisites
@@ -187,11 +363,11 @@ Pharmaceutical-Supply-Chain-Agentic-AI/
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Pharmaceutical-Supply-Chain-Agentic-AI.git
+git clone https://github.com/sabarinathan-raja/Pharmaceutical_Supply_Chain_Agentic_AI.git
 ```
 
 ```bash
-cd Pharmaceutical-Supply-Chain-Agentic-AI
+cd Pharmaceutical_Supply_Chain_Agentic_AI
 ```
 
 ### 2. Create Virtual Environment
@@ -223,7 +399,9 @@ PHARMA_API_BASE_URL=http://127.0.0.1:8000
 PHARMA_API_TIMEOUT=25
 ```
 
-Configure other required backend environment variables according to your local setup. Never commit real credentials or API keys.
+Configure other required backend environment variables according to your local setup.
+
+**Important:** Never commit real credentials, API keys, passwords, or secret tokens.
 
 ### 5. Start Backend
 
@@ -243,11 +421,15 @@ streamlit run frontend/app.py
 
 ### 7. Access Application
 
-- Frontend: http://localhost:8501
-- Backend API: http://127.0.0.1:8000
-- Swagger Documentation: http://127.0.0.1:8000/docs
+| Component | URL |
+|---|---|
+| Frontend | http://localhost:8501 |
+| Backend API | http://127.0.0.1:8000 |
+| Swagger Documentation | http://127.0.0.1:8000/docs |
 
 *Use the configured backend entry point and database settings for your environment.*
+
+---
 
 ## 🧪 Testing
 
@@ -271,6 +453,8 @@ python -m backend.mcp.server
 
 Configure the required MCP authentication and connection settings before use.
 
+---
+
 ## 🚀 Future Enhancements
 
 - Advanced supply chain risk prediction.
@@ -290,6 +474,8 @@ Configure the required MCP authentication and connection settings before use.
 - Secure FastAPI backend.
 - Interactive Streamlit frontend.
 
+---
+
 ## 👨‍💻 Developer
 
 **Sabarinathan A**
@@ -297,13 +483,14 @@ Configure the required MCP authentication and connection settings before use.
 B.E. Electronics and Communication Engineering
 
 **Areas of Interest:**
+
 - Generative AI
 - Agentic AI
 - Retrieval-Augmented Generation
 - Backend Development
 - AI-powered Automation
 
-GitHub: https://github.com/sabarinathan-raja
+**GitHub:** https://github.com/sabarinathan-raja
 
 ---
 
