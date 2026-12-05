@@ -1,0 +1,47 @@
+
+# FastAPI Backend
+fastapi
+uvicorn
+pydantic
+python-multipart
+email-validator
+
+# Authentication and Security
+PyJWT
+pwdlib[argon2]
+slowapi
+redis
+
+# Database
+sqlalchemy
+psycopg[binary,pool]
+python-dotenv
+langgraph-checkpoint-postgres
+
+# Agent Orchestration
+langgraph
+
+# Pharmaceutical RAG
+rank-bm25
+qdrant-client
+sentence-transformers
+opensearch-py
+google-genai
+
+# Document Processing
+pypdf
+python-docx
+pdf2image
+pytesseract
+
+# Malware Scanning
+clamd
+
+# Testing
+pytest
+
+#frontend
+streamlit>=1.42,<2.0
+requests>=2.32,<3.0
+pandas>=2.2,<3.0
+
